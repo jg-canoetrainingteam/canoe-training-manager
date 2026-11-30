@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta name="theme-color" content="#102b4e">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b4e"><meta name="color-scheme" content="light"><title>Canoe Training Manager</title>
+<style>
+:root{--n:#102b4e;--t:#13a9b7;--bg:#f3f6f9;--line:#dce5ed;--muted:#68788a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#17283b;font-family:system-ui,sans-serif}header{background:linear-gradient(110deg,#102b4e,#164b70);color:white;padding:18px max(16px,calc((100% - 1000px)/2))}.brand{display:flex;gap:12px;align-items:center}.mark{background:#0e8295;border-radius:12px;padding:12px;font-size:25px}h1{font-size:20px;margin:0}header small{color:#bceef0;letter-spacing:1.5px}.wrap{max-width:1000px;margin:auto;padding:16px}.tabs,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tabs{margin-bottom:14px}.tabs button,button,.btn{border:1px solid var(--line);background:white;color:var(--n);border-radius:9px;padding:10px 13px;font-weight:650;cursor:pointer}.tabs .active,button.primary{background:var(--n);color:white}.teal{background:var(--t);color:white;border-color:var(--t)}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.metric{background:#f4f8fb;border-radius:11px;padding:13px}.metric small{display:block;color:var(--muted)}.metric strong{font-size:25px;color:var(--n)}.metric.accent{background:#dff6f6}.metric.accent strong{color:#087e89}h2{font-size:20px;color:var(--n);margin:0 0 5px}h3{font-size:15px;color:var(--n);margin:0 0 10px}.sub,.muted{color:var(--muted);font-size:12px}.field{margin:10px 0}label{display:block;font-size:13px;font-weight:650;margin-bottom:5px}input,select,textarea{width:100%;padding:10px;border:1px solid #cbd7e2;border-radius:9px;font:inherit;background:#fff;color:#17283b;color-scheme:light}input::placeholder,textarea::placeholder{color:#8795a3;opacity:1}select option{background:#fff;color:#17283b}input:focus,select:focus,textarea:focus{outline:2px solid #13a9b7;outline-offset:1px}button:disabled{opacity:.45;cursor:not-allowed}.session{border:1px solid var(--line);padding:12px;border-radius:10px;margin:10px 0;background:#fbfdff}.between{display:flex;justify-content:space-between;align-items:center;gap:8px}.note,.warning{padding:12px;border-radius:10px;background:#f2f7fa;font-size:13px;line-height:1.6}.warning{background:#fff4d8;color:#755000}.chart{height:145px;display:flex;align-items:end;gap:7px;border-bottom:1px solid var(--line);padding:8px 0}.barwrap{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:4px}.bar{width:min(30px,80%);background:linear-gradient(#19b8c2,#087e91);border-radius:5px 5px 0 0;min-height:2px}.barlabel,.barval{font-size:10px;color:var(--muted)}table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line)}th{color:var(--muted)}.hidden{display:none}footer{text-align:center;color:#8391a0;font-size:11px;padding:20px}@media(max-width:600px){.wrap{padding:11px}.grid3{grid-template-columns:1fr 1fr}.tabs button{font-size:12px;padding:9px}.card{padding:13px}}
+</style></head><body>
+<header><div class="brand"><div class="mark">⌁</div><div><h1>Canoe Training Manager</h1><small>COMPETE WITH YOURSELF.</small></div></div></header>
+<div class="wrap"><div class="between"><nav class="tabs"><button class="active" data-p="home">ホーム</button><button data-p="entry">記録入力</button><button data-p="history">自分の記録</button><button data-p="analysis">自己分析</button><button data-p="coach">指導者ビュー</button><button data-p="settings">データ管理</button></nav><select id="athlete" style="max-width:145px"></select></div>
+<section id="home" class="page"><div class="card"><h2>自分のトレーニング</h2><p class="sub">昨日の自分から、今日の自分へ。自分自身の変化を記録しましょう。</p><div class="grid3"><div class="metric"><small>今月のTRIMP</small><strong id="mt">0</strong><small>ポイント</small></div><div class="metric"><small>今月の練習時間</small><strong id="mm">0</strong><small>分</small></div><div class="metric accent"><small>今月の練習日数</small><strong id="md">0</strong><small>日</small></div></div></div>
+<div class="card"><h3>最新のコンディション</h3><div class="grid"><div class="metric"><small>起床時心拍数</small><strong id="lw">--</strong><small>bpm</small></div><div class="metric"><small>睡眠時最低心拍数</small><strong id="ls">--</strong><small>bpm</small></div></div><p class="sub">他の選手とは比較せず、自分自身の過去の傾向を確認します。</p></div><div class="card"><h3>直近7日間の練習負荷</h3><div id="hc" class="chart"></div><button class="primary" onclick="go('entry')">今日の記録を入力する</button></div></section>
+<section id="entry" class="page hidden"><div class="card"><h2>毎日のコンディション</h2><p class="sub">練習の有無にかかわらず、できるだけ同じ条件で記録しましょう。</p><div class="field"><label>日付</label><input id="date" type="date"></div><div class="grid"><div class="field"><label>起床時心拍数（bpm）</label><input id="wake" type="number" min="25" max="220" placeholder="例：55"></div><div class="field"><label>睡眠時最低心拍数（bpm）</label><input id="sleep" type="number" min="25" max="220" placeholder="例：43"></div><div class="field"><label>体重（kg）</label><input id="weight" type="number" step=".1" placeholder="任意"></div><div class="field"><label>コンディション</label><select id="condition"><option>良好</option><option selected>普通</option><option>不調</option></select></div></div><div class="field"><label>体調・疲労・痛みなどのメモ</label><textarea id="wellnote" rows="2"></textarea></div><button class="teal" onclick="saveWell()">コンディションを保存</button></div>
+<div class="card"><div class="between"><div><h2>トレーニング記録</h2><p class="sub">1日に複数回の練習を追加できます。</p></div><button onclick="addSession()">＋ 練習を追加</button></div><div id="sessions"></div><div class="note">TRIMP ＝ 練習時間（分）× 強度係数。ウエイトはW1〜W3、その他はR1F〜R5で計算します。</div><p><button class="primary" onclick="saveSessions()">練習記録を保存</button></p></div></section>
+<section id="history" class="page hidden"><div class="card"><h2>自分の記録</h2><p class="sub">自分の積み重ねを振り返ります。</p><label>表示する月</label><input id="month" type="month"><div id="hist"></div></div></section>
+<section id="analysis" class="page hidden"><div class="card"><h2>自分の変化を知る</h2><p class="sub">他の選手との順位付けは行いません。</p><div class="grid"><div class="metric"><small>起床時心拍数・直近7回平均</small><strong id="aw">--</strong><small>bpm</small></div><div class="metric"><small>睡眠時最低心拍数・直近7回平均</small><strong id="as">--</strong><small>bpm</small></div></div></div><div class="card"><h3>心拍数の推移（直近14日）</h3><div id="hrchart"></div><p class="sub">睡眠、体調、測定機器などの影響も受けます。疲労感や痛みなどと合わせて確認しましょう。</p></div><div class="card"><h3>練習負荷の推移（直近14日）</h3><div id="lc" class="chart"></div></div><div class="card"><h3>トレーニング量・強度分析</h3><div class="field"><label>集計期間</label><select id="analysisPeriod" onchange="renderTrainingAnalysis()"><option value="week">直近7日間</option><option value="month">今月</option></select></div><div class="grid3"><div class="metric"><small>TRIMP合計</small><strong id="periodTrimp">0</strong><small>ポイント</small></div><div class="metric"><small>練習時間</small><strong id="periodMinutes">0</strong><small>分</small></div><div class="metric"><small>練習日数</small><strong id="periodDays">0</strong><small>日</small></div></div><h3 style="margin-top:14px">強度別TRIMP</h3><div id="intensityBreakdown"></div><p class="sub">各強度のTRIMP合計と、期間内の総TRIMPに占める割合を表示します。</p></div><div class="card"><h3>週間負荷の参考指標</h3><div class="grid"><div class="metric"><small>Monotony（単調性）</small><strong id="monotony">--</strong></div><div class="metric"><small>Strain（負荷）</small><strong id="strain">--</strong><small>ポイント</small></div></div><p id="monotonyNote" class="sub">直近7日間の日別TRIMPから算出します。</p></div><div class="warning"><b>注意：</b>心拍数の上昇だけでオーバーワークを判定することはできません。変化が続く場合は、本人の体調や疲労感を確認し、必要に応じて休養や専門家への相談を検討してください。</div></section>
+<section id="coach" class="page hidden">
+<div class="card"><h2>指導者ビュー</h2><p class="sub">選手ごとの記録を個別に確認します。ランキングや選手間比較は表示しません。</p>
+<div class="field"><label>確認する選手</label><select id="coachAthlete"></select></div>
+<div class="grid3"><div class="metric"><small>直近7日TRIMP</small><strong id="cTrimp">0</strong><small>ポイント</small></div><div class="metric"><small>直近7日練習時間</small><strong id="cMinutes">0</strong><small>分</small></div><div class="metric"><small>直近7日練習日数</small><strong id="cDays">0</strong><small>日</small></div></div></div>
+<div class="card"><h3>心拍数：本人の通常値との比較</h3><div class="grid"><div class="metric"><small>起床時・直近7回平均</small><strong id="cWakeAvg">--</strong><small>bpm</small></div><div class="metric"><small>睡眠時最低・直近7回平均</small><strong id="cSleepAvg">--</strong><small>bpm</small></div><div class="metric"><small>最新の起床時心拍数</small><strong id="cWakeLatest">--</strong><small id="cWakeDiff">平均との差 --</small></div><div class="metric"><small>最新の睡眠時最低心拍数</small><strong id="cSleepLatest">--</strong><small id="cSleepDiff">平均との差 --</small></div></div><p class="sub">平均値は記録がある直近7回から算出します。測定回数が少ない場合は参考値です。</p></div>
+<div class="card"><h3>直近のコンディション記録</h3><div id="coachWellness" class="note">記録はありません。</div></div>
+<div class="card"><h3>直近14日間の練習負荷</h3><div id="coachLoad" class="chart"></div></div><div class="card"><h3>選手のトレーニング量・強度分析</h3><div class="grid3"><div class="metric"><small>直近7日TRIMP</small><strong id="coachIntensityTotal">0</strong><small>ポイント</small></div><div class="metric"><small>Monotony</small><strong id="coachMonotony">--</strong></div><div class="metric"><small>Strain</small><strong id="coachStrain">--</strong><small>ポイント</small></div></div><div id="coachIntensityBreakdown"></div><p id="coachLoadNote" class="sub">日別TRIMPを用いた参考指標です。</p></div>
+<div class="card"><h3>直近の練習内容</h3><div id="coachSessions"></div></div>
+<div class="warning">この画面は選手本人との対話や指導判断を補助するものです。心拍数やTRIMPのみで疲労・オーバーワークを判定しないでください。</div>
+</section>
+<section id="settings" class="page hidden"><div class="card"><h2>プロフィール</h2><label>選手名・表示名</label><input id="newname" placeholder="例：選手A"><p><button class="teal" onclick="addAthlete()">プロフィールを追加</button></p><div id="athletelist"></div></div><div class="card"><h2>Excel提出用データの書き出し</h2><p class="sub">選択中の選手の記録を、指定期間でExcelファイルに出力します。選手ごとにファイルを分けて顧問へ提出してください。</p><div class="grid"><div class="field"><label>開始日</label><input id="exportFrom" type="date"></div><div class="field"><label>終了日</label><input id="exportTo" type="date"></div></div><div class="row"><button onclick="setExportPeriod('week')">今週</button><button onclick="setExportPeriod('month')">今月</button></div><p><button class="primary" onclick="exportExcel()">Excelファイルを書き出す</button></p><p class="sub">出力内容：集計／コンディション／トレーニングの3シート。ファイルは選択中の選手専用です。</p></div><div class="card"><h2>保存状態</h2><div id="storageStatus" class="note">保存状態を確認しています。</div><p class="sub">この端末・このブラウザ内に保存します。別の端末やブラウザとは自動共有されません。</p><div class="row"><button onclick="verifyStorage()">保存状態を確認</button><button onclick="backup()">今すぐバックアップ</button></div></div><div class="card"><h2>データのバックアップ</h2><p class="sub">①バックアップを書き出して「ファイル」に保存します。復元するときは②でJSONファイルを選び、③を押してください。※③を押すと、現在のデータはバックアップの内容に置き換わります。</p><button class="primary" onclick="backup()">① バックアップを書き出す</button><div class="field"><label for="restoreFile">② 読み込むバックアップファイル（JSON）を選択</label><input id="restoreFile" type="file" accept=".json,application/json" onchange="selectBackupFile(event)"></div><p id="restoreFileName" class="sub">ファイルはまだ選択されていません。</p><button id="restoreButton" class="teal" type="button" onclick="restoreSelected()" disabled>③ 読み込んでデータを置き換える</button><p id="restoreStatus" class="note">ファイルを選択すると、ここに状態が表示されます。</p></div><div class="warning">この試作版は現在のブラウザ内に保存し、別端末とは自動共有しません。実際の生徒データを扱う前に学校の情報管理ルール、アクセス制御、バックアップ方法を整えてください。</div><div class="card"><h3>記録の削除</h3><button onclick="wipe()">すべてのデータを削除</button></div></section>
+</div><footer>CANOE TRAINING MANAGER · PROTOTYPE 07.1 · BACKUP RESTORE FIX · COMPETE WITH YOURSELF</footer>
+<script>
+const KEY='ctm_v2_data',pts={R1F:14,R1:12,R2:10,R3:8,R4:6,R5:4,W1:14,W2:12,W3:10};
+const EMPTY_DB=()=>({athletes:['選手A'],selected:'選手A',wellness:[],sessions:[],updatedAt:0});
+let db=EMPTY_DB(),storageMode='確認中',storageWarning='',idb=null;
+try{const raw=localStorage.getItem(KEY);if(raw){const parsed=JSON.parse(raw);if(parsed&&Array.isArray(parsed.athletes)&&Array.isArray(parsed.wellness)&&Array.isArray(parsed.sessions))db=parsed}}catch(e){storageWarning='ブラウザ内保存領域を読み込めませんでした。'}
+const $=id=>document.getElementById(id),today=()=>new Date().toLocaleDateString('sv-SE'),monthNow=()=>today().slice(0,7);
+function openStorageDB(){return new Promise((resolve,reject)=>{if(!('indexedDB' in window)){reject(new Error('IndexedDB非対応'));return}let req=indexedDB.open('CanoeTrainingManagerStore',1);req.onupgradeneeded=()=>{let d=req.result;if(!d.objectStoreNames.contains('records'))d.createObjectStore('records')};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error('IndexedDBを開けません'))})}
+function idbGet(){return new Promise((resolve,reject)=>{let tx=idb.transaction('records','readonly'),req=tx.objectStore('records').get(KEY);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error)})}
+function idbPut(value){return new Promise((resolve,reject)=>{let tx=idb.transaction('records','readwrite');tx.objectStore('records').put(value,KEY);tx.oncomplete=()=>resolve(true);tx.onerror=()=>reject(tx.error||new Error('IndexedDB保存失敗'));tx.onabort=()=>reject(tx.error||new Error('IndexedDB保存中断'))})}
+function setStorageStatus(){let el=$('storageStatus');if(!el)return;let details=storageWarning?'<br>'+esc(storageWarning):'';el.innerHTML='<b>保存先：</b>'+esc(storageMode)+details}
+async function initPersistentStorage(){try{idb=await openStorageDB();let saved=await idbGet();if(saved&&Number(saved.updatedAt||0)>Number(db.updatedAt||0)){db=saved;try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}storageMode='端末内保存（IndexedDB＋ブラウザ保存）';if(!db.updatedAt){db.updatedAt=Date.now();await idbPut(db)}else await idbPut(db)}catch(e){storageMode='ブラウザ保存のみ';storageWarning='追加の端末内保存領域を利用できません。JSONバックアップを定期的に保存してください。'}render();setStorageStatus()}
+async function save(){db.updatedAt=Date.now();let localOK=false,idbOK=false;try{localStorage.setItem(KEY,JSON.stringify(db));localOK=true}catch(e){storageWarning='ブラウザ保存領域への書き込みに失敗しました。'}
+if(idb){try{await idbPut(db);idbOK=true}catch(e){storageWarning='追加保存領域への書き込みに失敗しました。'}}
+if(localOK||idbOK){storageMode=localOK&&idbOK?'端末内保存（2か所に保存）':localOK?'ブラウザ保存のみ':'追加保存領域のみ'}else{storageMode='保存失敗';storageWarning='記録を保存できませんでした。バックアップを確認してください。'}
+render();setStorageStatus();return localOK||idbOK}
+async function verifyStorage(){let localOK=false,idbOK=false;try{localStorage.setItem(KEY,JSON.stringify(db));localOK=true}catch(e){}if(idb){try{await idbPut(db);idbOK=true}catch(e){}}alert('保存確認結果\nブラウザ保存：'+(localOK?'OK':'利用不可')+'\n追加保存領域：'+(idbOK?'OK':'利用不可'));setStorageStatus()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function go(p){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$(p).classList.remove('hidden');document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('active',b.dataset.p===p));if(p==='entry')loadDay();render()}
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>go(b.dataset.p));$('athlete').onchange=e=>{db.selected=e.target.value;save();if(!$('entry').classList.contains('hidden'))loadDay()};
+function addAthlete(){let n=$('newname').value.trim();if(!n)return;if(!db.athletes.includes(n))db.athletes.push(n);db.selected=n;$('newname').value='';save()}
+function loadDay(){ if(!$('date').value)$('date').value=today();$('month').value=$('date').value.slice(0,7);let w=db.wellness.find(x=>x.athlete===db.selected&&x.date===$('date').value);$('wake').value=w?.wake??'';$('sleep').value=w?.sleep??'';$('weight').value=w?.weight??'';$('condition').value=w?.condition||'普通';$('wellnote').value=w?.note||'';renderSessions()}
+function saveWell(){let x={athlete:db.selected,date:$('date').value,wake:$('wake').value===''?null:+$('wake').value,sleep:$('sleep').value===''?null:+$('sleep').value,weight:$('weight').value===''?null:+$('weight').value,condition:$('condition').value,note:$('wellnote').value};db.wellness=db.wellness.filter(w=>!(w.athlete===x.athlete&&w.date===x.date));db.wellness.push(x);save();alert('コンディションを保存しました。')}
+function sessionHTML(){return `<div class="session"><div class="between"><b>練習セッション</b><button type="button" onclick="this.closest('.session').remove()">この練習を削除</button></div><div class="grid"><div class="field"><label>種目</label><select class="act" onchange="updateSess(this.closest('.session'))"><option>乗艇</option><option>カヌーエルゴ</option><option>バイクエルゴ</option><option>ランニング</option><option>スイミング</option><option>ウエイト</option></select></div><div class="field"><label>強度</label><select class="int"></select></div><div class="field"><label>時間（分）</label><input class="mins" type="number" min="1" step="1" placeholder="60" oninput="updateSess(this.closest('.session'))"></div><div class="field"><label>距離（m）</label><input class="dist" type="number" min="0" step="1" placeholder="任意"></div></div><div class="field"><label>練習内容・メモ</label><input class="memo" maxlength="500" placeholder="例：有酸素 1000m×6本"></div><div class="between"><span class="sub">推定TRIMP</span><b class="calc">0 pt</b></div></div>`}
+function addSession(){let box=document.createElement('div');box.innerHTML=sessionHTML();$('sessions').append(box.firstElementChild);updateSess($('sessions').lastElementChild)}
+function updateSess(el){if(!el)return;let a=el.querySelector('.act').value,s=el.querySelector('.int'),old=s.value,opts=a==='ウエイト'?['W1','W2','W3']:['R1F','R1','R2','R3','R4','R5'];s.innerHTML=opts.map(x=>`<option value="${x}">${x}（係数${pts[x]}）</option>`).join('');s.value=opts.includes(old)?old:(a==='ウエイト'?'W2':'R3');el.querySelector('.calc').textContent=((+el.querySelector('.mins').value||0)*pts[s.value])+' pt'}
+function renderSessions(){let old=db.sessions.filter(s=>s.athlete===db.selected&&s.date===$('date').value);$('sessions').innerHTML='';old.forEach(r=>{let d=document.createElement('div');d.innerHTML=sessionHTML();let el=d.firstElementChild;el.dataset.id=r.id;el.querySelector('.act').value=r.activity;updateSess(el);el.querySelector('.int').value=r.intensity;el.querySelector('.mins').value=r.minutes;el.querySelector('.dist').value=r.distance||'';el.querySelector('.memo').value=r.memo||'';el.querySelector('.calc').textContent=(r.trimp??r.minutes*pts[r.intensity])+' pt';$('sessions').append(el)})}
+function saveSessions(){let date=$('date').value;if(!date){alert('日付を選択してください。');return}let els=[...document.querySelectorAll('#sessions .session')],next=[];for(let e of els){let m=Number(e.querySelector('.mins').value),dist=Number(e.querySelector('.dist').value)||0;if(!Number.isFinite(m)||m<=0||!Number.isInteger(m)){alert('練習時間は1分以上の整数で入力してください。');return}if(!Number.isFinite(dist)||dist<0){alert('距離を正しく入力してください。');return}let i=e.querySelector('.int').value;if(!pts[i]){alert('強度を選択してください。');return}let oldId=e.dataset.id;next.push({id:oldId||('s_'+Date.now()+'_'+Math.random().toString(36).slice(2,9)),athlete:db.selected,date,activity:e.querySelector('.act').value,intensity:i,minutes:m,distance:dist,memo:e.querySelector('.memo').value.trim(),trimp:m*pts[i]})}db.sessions=db.sessions.filter(s=>!(s.athlete===db.selected&&s.date===date));db.sessions.push(...next);save();renderSessions();alert('練習記録を保存しました。')}
+function renderBars(id,n){let dates=[];for(let i=n-1;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);dates.push(d.toLocaleDateString('sv-SE'))}let v=dates.map(d=>db.sessions.filter(s=>s.athlete===db.selected&&s.date===d).reduce((a,s)=>a+s.trimp,0)),max=Math.max(1,...v);$(id).innerHTML=dates.map((d,i)=>`<div class="barwrap"><span class="barval">${v[i]||''}</span><div class="bar" style="height:${v[i]/max*100}px"></div><span class="barlabel">${d.slice(5)}</span></div>`).join('')}
+function render(){let a=$('athlete');a.innerHTML=db.athletes.map(n=>`<option ${n===db.selected?'selected':''}>${esc(n)}</option>`).join('');let m=monthNow(),s=db.sessions.filter(x=>x.athlete===db.selected&&x.date.startsWith(m));$('mt').textContent=s.reduce((a,x)=>a+x.trimp,0).toLocaleString();$('mm').textContent=s.reduce((a,x)=>a+x.minutes,0).toLocaleString();$('md').textContent=new Set(s.map(x=>x.date)).size;let w=db.wellness.filter(x=>x.athlete===db.selected).sort((a,b)=>b.date.localeCompare(a.date));$('lw').textContent=w.find(x=>x.wake!=null)?.wake??'--';$('ls').textContent=w.find(x=>x.sleep!=null)?.sleep??'--';renderBars('hc',7);renderHistory();renderAnalysis();renderCoach();$('athletelist').innerHTML=db.athletes.map(n=>`<div class="between" style="padding:8px;border-bottom:1px solid #eee">${esc(n)}<span class="sub">${n===db.selected?'選択中':''}</span></div>`).join('')}
+function renderHistory(){let m=$('month').value||monthNow(),s=db.sessions.filter(x=>x.athlete===db.selected&&x.date.startsWith(m)).sort((a,b)=>b.date.localeCompare(a.date));$('hist').innerHTML=s.length?`<table><tr><th>日付</th><th>種目・強度</th><th>時間</th><th>TRIMP</th></tr>${s.map(x=>`<tr><td>${x.date.slice(5)}</td><td>${esc(x.activity)}・${x.intensity}</td><td>${x.minutes}分</td><td><b>${x.trimp}</b></td></tr>`).join('')}</table>`:'<p class="sub">この月の練習記録はまだありません。</p>'}
+function dateShiftISO(base,offset){let d=new Date(base+'T12:00:00');d.setDate(d.getDate()+offset);return d.toLocaleDateString('sv-SE')}
+function intensityStats(name,from,to){
+ let rows=db.sessions.filter(x=>x.athlete===name&&x.date>=from&&x.date<=to);
+ let total=rows.reduce((a,x)=>a+(Number(x.trimp)||0),0),minutes=rows.reduce((a,x)=>a+(Number(x.minutes)||0),0),days=new Set(rows.map(x=>x.date)).size;
+ let zones=['R1F','R1','R2','R3','R4','R5','W1','W2','W3'].map(z=>({zone:z,value:rows.filter(x=>x.intensity===z).reduce((a,x)=>a+(Number(x.trimp)||0),0)}));
+ return {rows,total,minutes,days,zones};
+}
+function monotonyStats(name){
+ let daily=[];for(let i=6;i>=0;i--){let d=dateShiftISO(today(),-i);daily.push(db.sessions.filter(x=>x.athlete===name&&x.date===d).reduce((a,x)=>a+(Number(x.trimp)||0),0))}
+ let mean=daily.reduce((a,b)=>a+b,0)/7,variance=daily.reduce((a,b)=>a+(b-mean)**2,0)/7,sd=Math.sqrt(variance);
+ if(daily.every(v=>v===0))return {daily,mean,sd,monotony:null,strain:null,note:'直近7日間に練習記録がありません。'};
+ if(sd===0)return {daily,mean,sd,monotony:null,strain:null,note:'日別負荷のばらつきが0のため、Monotony・Strainは算出できません。'};
+ let m=mean/sd;return {daily,mean,sd,monotony:m,strain:mean*7*m,note:'直近7日間の日別TRIMP（練習がない日は0）から算出。参考値として扱ってください。'};
+}
+function intensityTableHTML(stats){
+ return `<table><tr><th>強度</th><th>TRIMP</th><th>割合</th></tr>${stats.zones.map(z=>`<tr><td><b>${z.zone}</b></td><td>${z.value.toFixed(0)}</td><td>${stats.total?((z.value/stats.total)*100).toFixed(1)+'%':'--'}</td></tr>`).join('')}</table>`;
+}
+function renderTrainingAnalysis(){
+ let period=$('analysisPeriod')?.value||'week',end=today(),from=period==='week'?dateShiftISO(end,-6):end.slice(0,7)+'-01',s=intensityStats(db.selected,from,end),m=monotonyStats(db.selected);
+ $('periodTrimp').textContent=s.total.toLocaleString();$('periodMinutes').textContent=s.minutes.toLocaleString();$('periodDays').textContent=s.days;
+ $('intensityBreakdown').innerHTML=intensityTableHTML(s);
+ $('monotony').textContent=m.monotony==null?'--':m.monotony.toFixed(2);$('strain').textContent=m.strain==null?'--':Math.round(m.strain).toLocaleString();$('monotonyNote').textContent=m.note+' Monotony＝日別TRIMP平均÷標準偏差、Strain＝週間TRIMP合計×Monotony。';
+}
+function renderCoachTrainingAnalysis(name){
+ let s=intensityStats(name,dateShiftISO(today(),-6),today()),m=monotonyStats(name);
+ $('coachIntensityTotal').textContent=s.total.toLocaleString();$('coachMonotony').textContent=m.monotony==null?'--':m.monotony.toFixed(2);$('coachStrain').textContent=m.strain==null?'--':Math.round(m.strain).toLocaleString();
+ $('coachIntensityBreakdown').innerHTML=intensityTableHTML(s);$('coachLoadNote').textContent=m.note+' Monotony＝日別TRIMP平均÷標準偏差、Strain＝週間TRIMP合計×Monotony。';
+}
+function renderAnalysis(){let w=db.wellness.filter(x=>x.athlete===db.selected).sort((a,b)=>a.date.localeCompare(b.date)).slice(-7),avg=k=>{let v=w.map(x=>x[k]).filter(x=>x!=null);return v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1):'--'};$('aw').textContent=avg('wake');$('as').textContent=avg('sleep');let days=[];for(let i=13;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);days.push(d.toLocaleDateString('sv-SE'))}let data=days.map(d=>db.wellness.find(x=>x.athlete===db.selected&&x.date===d));$('hrchart').innerHTML=['wake','sleep'].map((k,i)=>`<p class="sub">${i?'睡眠時最低':'起床時'}心拍数</p><div class="chart">${data.map((x,j)=>`<div class="barwrap"><span class="barval">${x?.[k]??''}</span><div class="bar" style="height:${x?.[k]?x[k]:2}px"></div><span class="barlabel">${days[j].slice(8)}</span></div>`).join('')}</div>`).join('');renderBars('lc',14);renderTrainingAnalysis()}
+function renderCoach(){
+let sel=$('coachAthlete');if(!sel)return;
+let current=sel.value||db.selected;
+sel.innerHTML=db.athletes.map(n=>`<option ${n===current?'selected':''}>${esc(n)}</option>`).join('');
+sel.onchange=renderCoach;let name=sel.value||db.selected;
+let now=new Date(),from=new Date();from.setDate(now.getDate()-6);let start=from.toLocaleDateString('sv-SE'),end=today();
+let ss=db.sessions.filter(x=>x.athlete===name&&x.date>=start&&x.date<=end);
+$('cTrimp').textContent=ss.reduce((a,x)=>a+x.trimp,0).toLocaleString();
+$('cMinutes').textContent=ss.reduce((a,x)=>a+x.minutes,0).toLocaleString();
+$('cDays').textContent=new Set(ss.map(x=>x.date)).size;
+let ww=db.wellness.filter(x=>x.athlete===name).sort((a,b)=>a.date.localeCompare(b.date));
+function average(k){let vals=ww.map(x=>x[k]).filter(x=>x!=null).slice(-7);return vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null}
+function fmt(v){return v==null?'--':v.toFixed(1)}
+let wa=average('wake'),sa=average('sleep'),latestW=[...ww].reverse().find(x=>x.wake!=null)?.wake,latestS=[...ww].reverse().find(x=>x.sleep!=null)?.sleep;
+$('cWakeAvg').textContent=fmt(wa);$('cSleepAvg').textContent=fmt(sa);
+$('cWakeLatest').textContent=latestW??'--';$('cSleepLatest').textContent=latestS??'--';
+$('cWakeDiff').textContent='平均との差 '+(latestW==null||wa==null?'--':(latestW-wa>=0?'+':'')+(latestW-wa).toFixed(1)+' bpm');
+$('cSleepDiff').textContent='平均との差 '+(latestS==null||sa==null?'--':(latestS-sa>=0?'+':'')+(latestS-sa).toFixed(1)+' bpm');
+let last=[...ww].reverse()[0];$('coachWellness').textContent=last?`${last.date} ／ 起床時 ${last.wake??'--'} bpm ／ 睡眠時最低 ${last.sleep??'--'} bpm ／ 体重 ${last.weight??'--'} kg ／ コンディション：${last.condition} ／ メモ：${last.note||'なし'}`:'コンディション記録はまだありません。';
+let ds=[];for(let i=13;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);ds.push(d.toLocaleDateString('sv-SE'))}
+let vals=ds.map(d=>db.sessions.filter(x=>x.athlete===name&&x.date===d).reduce((a,x)=>a+x.trimp,0)),mx=Math.max(1,...vals);
+$('coachLoad').innerHTML=ds.map((d,i)=>`<div class="barwrap"><span class="barval">${vals[i]||''}</span><div class="bar" style="height:${vals[i]/mx*100}px"></div><span class="barlabel">${d.slice(5)}</span></div>`).join('');renderCoachTrainingAnalysis(name);
+let recent=db.sessions.filter(x=>x.athlete===name).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8);
+$('coachSessions').innerHTML=recent.length?`<table><tr><th>日付</th><th>種目・強度</th><th>時間</th><th>TRIMP</th></tr>${recent.map(x=>`<tr><td>${x.date}</td><td>${esc(x.activity)}・${x.intensity}</td><td>${x.minutes}分</td><td>${x.trimp}</td></tr>`).join('')}</table>`:'練習記録はまだありません。';
+}
+function setExportPeriod(kind){let end=today(),start;if(kind==='week'){let d=new Date(end+'T12:00:00');let day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);start=d.toLocaleDateString('sv-SE')}else start=end.slice(0,7)+'-01';$('exportFrom').value=start;$('exportTo').value=end}
+function xmlEsc(v){return String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;')}
+function xCell(v){if(v===null||v===undefined||v==='')return '<Cell><Data ss:Type="String"></Data></Cell>';let n=typeof v==='number'&&Number.isFinite(v);return `<Cell><Data ss:Type="${n?'Number':'String'}">${xmlEsc(v)}</Data></Cell>`}
+function xSheet(name,headers,rows){return `<Worksheet ss:Name="${xmlEsc(name)}"><Table><Row>${headers.map(xCell).join('')}</Row>${rows.map(r=>`<Row>${r.map(xCell).join('')}</Row>`).join('')}</Table></Worksheet>`}
+
+function xmlText(v){return String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;')}
+function excelCol(n){let s='';while(n>0){let r=(n-1)%26;s=String.fromCharCode(65+r)+s;n=Math.floor((n-1)/26)}return s}
+function sheetXml(headers,rows,widths,filter=true){
+  const all=[headers,...rows],lastCol=excelCol(headers.length),lastRow=Math.max(1,all.length);
+  let cols=`<cols>${widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols>`;
+  let data=all.map((row,ri)=>`<row r="${ri+1}"${ri===0?' ht="25" customHeight="1"':''}>${row.map((v,ci)=>{
+    const ref=excelCol(ci+1)+(ri+1),style=ri===0?1:(typeof v==='number'?2:0);
+    if(v===null||v===undefined||v==='')return `<c r="${ref}" s="${style}"/>`;
+    if(typeof v==='number'&&Number.isFinite(v))return `<c r="${ref}" s="${style}"><v>${v}</v></c>`;
+    return `<c r="${ref}" s="${style}" t="inlineStr"><is><t xml:space="preserve">${xmlText(v)}</t></is></c>`;
+  }).join('')}</row>`).join('');
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>${cols}<sheetData>${data}</sheetData>${filter?`<autoFilter ref="A1:${lastCol}${lastRow}"/>`:''}<pageMargins left="0.25" right="0.25" top="0.5" bottom="0.5" header="0.2" footer="0.2"/></worksheet>`;
+}
+function crc32(bytes){let c=0xffffffff;for(let b of bytes){c^=b;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0)}return (c^0xffffffff)>>>0}
+function zipStore(files){
+  const enc=new TextEncoder(),parts=[],central=[];let offset=0;
+  const u16=n=>[n&255,(n>>>8)&255],u32=n=>[n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255];
+  for(const [name,content] of files){
+    const nb=enc.encode(name),data=typeof content==='string'?enc.encode(content):content,crc=crc32(data);
+    const local=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(data.length),...u32(data.length),...u16(nb.length),...u16(0),...nb,...data]);
+    parts.push(local);
+    const c=new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(data.length),...u32(data.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(offset),...nb]);
+    central.push(c);offset+=local.length;
+  }
+  const centralSize=central.reduce((a,x)=>a+x.length,0),end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(centralSize),...u32(offset),...u16(0)]);
+  return new Blob([...parts,...central,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function exportExcel(){
+  let from=$('exportFrom').value,to=$('exportTo').value;
+  if(!from||!to||from>to){alert('開始日と終了日を正しく指定してください。');return}
+  let name=db.selected,well=db.wellness.filter(x=>x.athlete===name&&x.date>=from&&x.date<=to).sort((a,b)=>a.date.localeCompare(b.date)),sess=db.sessions.filter(x=>x.athlete===name&&x.date>=from&&x.date<=to).sort((a,b)=>a.date.localeCompare(b.date));
+  if(!well.length&&!sess.length&&!confirm('指定期間に記録がありません。空のExcelファイルを書き出しますか？'))return;
+  let total=sess.reduce((a,x)=>a+(+x.trimp||0),0),minutes=sess.reduce((a,x)=>a+(+x.minutes||0),0),days=new Set(sess.map(x=>x.date)).size;
+  let summary=[['選手名',name],['対象期間',`${from} ～ ${to}`],['練習日数',days],['練習時間（分）',minutes],['練習時間（時間）',Math.round(minutes/60*10)/10],['TRIMP合計',total],['トレーニング記録数',sess.length],['コンディション記録数',well.length]];
+  let wellness=well.map(x=>[x.date,x.wake,x.sleep,x.weight,x.condition,x.note]);
+  let training=sess.map(x=>[x.date,x.activity,x.intensity,x.minutes,x.distance,x.trimp,x.memo]);
+  const files=[
+    ['[Content_Types].xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet3.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>`],
+    ['_rels/.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ['xl/workbook.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="集計" sheetId="1" r:id="rId1"/><sheet name="コンディション" sheetId="2" r:id="rId2"/><sheet name="トレーニング" sheetId="3" r:id="rId3"/></sheets></workbook>`],
+    ['xl/_rels/workbook.xml.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet3.xml"/><Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+    ['xl/styles.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="10"/><name val="Meiryo"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="10"/><name val="Meiryo"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF102B4E"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFDCE5ED"/></left><right style="thin"><color rgb="FFDCE5ED"/></right><top style="thin"><color rgb="FFDCE5ED"/></top><bottom style="thin"><color rgb="FFDCE5ED"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"><alignment vertical="center"/></xf><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"><alignment vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"><alignment vertical="center"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+    ['xl/worksheets/sheet1.xml',sheetXml(['項目','内容'],summary,[24,34],false)],
+    ['xl/worksheets/sheet2.xml',sheetXml(['日付','起床時心拍数（bpm）','睡眠時最低心拍数（bpm）','体重（kg）','コンディション','メモ'],wellness,[14,22,26,14,16,42])],
+    ['xl/worksheets/sheet3.xml',sheetXml(['日付','種目','強度','時間（分）','距離（m）','TRIMP','練習内容・メモ'],training,[14,18,12,14,14,12,42])]
+  ];
+  let blob=zipStore(files),url=URL.createObjectURL(blob),a=document.createElement('a'),safe=name.replace(/[\\/:*?"<>|]/g,'_');
+  a.href=url;a.download=`CanoeTraining_${safe}_${from}_${to}.xlsx`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+
+async function backup(){
+ let payload=JSON.stringify(db,null,2),filename='canoe-training-manager-backup-'+today()+'.json';
+ let blob=new Blob([payload],{type:'application/json'}),file;
+ try{file=new File([blob],filename,{type:'application/json'})}catch(e){}
+ try{
+  if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){await navigator.share({files:[file],title:'Canoe Training Manager バックアップ'});alert('バックアップの共有画面を開きました。「ファイルに保存」を選択してください。');return}
+ }catch(e){if(e&&e.name==='AbortError')return}
+ let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+ alert('バックアップファイルの保存操作を開始しました。iPhoneでは共有画面またはダウンロード一覧を確認し、ファイルアプリに保存されたことを確認してください。')
+}
+let selectedBackupFile=null;
+function selectBackupFile(e){
+ selectedBackupFile=e.target.files&&e.target.files[0]||null;
+ $('restoreFileName').textContent=selectedBackupFile?'選択中：'+selectedBackupFile.name+'（'+Math.ceil(selectedBackupFile.size/1024)+' KB）':'ファイルはまだ選択されていません。';
+ $('restoreButton').disabled=!selectedBackupFile;
+ $('restoreStatus').textContent=selectedBackupFile?'ファイルを選択しました。③の読み込みボタンを押してください。':'ファイルを選択してください。';
+}
+async function restoreSelected(){
+ let f=selectedBackupFile;if(!f){$('restoreStatus').textContent='先にJSONファイルを選択してください。';return}
+ $('restoreStatus').textContent='ファイルを読み込んでいます…';
+ try{
+  let text=await f.text(),x=JSON.parse(text);
+  if(!x||!Array.isArray(x.athletes)||!Array.isArray(x.sessions)||!Array.isArray(x.wellness))throw new Error('JSON内に必要なデータがありません');
+  if(!x.athletes.every(n=>typeof n==='string'&&n.trim()))throw new Error('選手名データが不正です');
+  if(!x.sessions.every(s=>s&&typeof s.athlete==='string'&&typeof s.date==='string'&&Number.isFinite(Number(s.minutes))&&pts[s.intensity]))throw new Error('トレーニング記録の形式が不正です');
+  if(!x.wellness.every(w=>w&&typeof w.athlete==='string'&&typeof w.date==='string'))throw new Error('コンディション記録の形式が不正です');
+  if(!x.athletes.length)throw new Error('選手データがありません');
+  if(!x.athletes.includes(x.selected))x.selected=x.athletes[0];
+  // iPhone Safari の confirm ダイアログで復元がキャンセル扱いになる問題を避けるため、
+  // ここでは確認ダイアログを挟まず、ユーザーが復元ボタンを押した時点で実行する。
+  db={...x,updatedAt:Date.now()};
+  let ok=await save();
+  if(!$('entry').classList.contains('hidden'))loadDay();
+  $('restoreStatus').textContent=ok?'読み込み成功：選手 '+db.athletes.length+'人、練習 '+db.sessions.length+'件、コンディション '+db.wellness.length+'件を復元しました。':'画面には読み込みましたが、端末内保存に失敗しました。';
+  render();
+ }catch(err){$('restoreStatus').textContent='読み込み失敗：'+(err&&err.message?err.message:'ファイルを確認してください。')+'。現在のデータは置き換えていません。'}
+}
+async function wipe(){if(confirm('この端末の全データを削除しますか？この操作は取り消せません。')){try{localStorage.removeItem(KEY)}catch(e){}if(idb){try{let tx=idb.transaction('records','readwrite');tx.objectStore('records').delete(KEY)}catch(e){}}location.reload()}}
+$('month').onchange=renderHistory;$('date').onchange=loadDay; $('date').value=today();$('month').value=monthNow();setExportPeriod('week');render();initPersistentStorage();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js')
+      .catch(err => console.warn('Service worker registration failed:', err));
+  });
+}
+</script>
+</body></html>
