@@ -1,4 +1,4 @@
-const CACHE_NAME = 'canoe-training-manager-shell-v1';
+const CACHE_NAME = 'g-cass-shell-v2';
 const APP_SHELL = [
   './',
   './index.html',

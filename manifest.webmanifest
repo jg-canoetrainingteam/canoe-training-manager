@@ -1,7 +1,7 @@
 {
-  "name": "Canoe Training Manager",
-  "short_name": "Canoe TM",
-  "description": "カヌースプリント選手向けトレーニング記録アプリ",
+  "name": "G-CASS｜Gunma-Canoe Athlete Support System",
+  "short_name": "G-CASS",
+  "description": "Gunma-Canoe Athlete Support System｜選手の成長を支えるカヌー競技サポートシステム",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
