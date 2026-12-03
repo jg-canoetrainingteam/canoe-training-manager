@@ -1,4 +1,4 @@
-const CACHE_NAME = 'g-cass-shell-v3';
+const CACHE_NAME = 'g-cass-shell-v4';
 const APP_SHELL = [
   './',
   './index.html',
