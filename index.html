@@ -9,13 +9,57 @@
 :root{--n:#102b4e;--t:#13a9b7;--bg:#f3f6f9;--line:#dce5ed;--muted:#68788a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#17283b;font-family:system-ui,sans-serif}header{background:linear-gradient(110deg,#102b4e,#164b70);color:white;padding:18px max(16px,calc((100% - 1000px)/2))}.brand{display:flex;gap:12px;align-items:center}.mark{background:#0e8295;border-radius:12px;padding:12px;font-size:25px}h1{font-size:20px;margin:0}header small{color:#bceef0;letter-spacing:1.5px}.wrap{max-width:1000px;margin:auto;padding:16px}.tabs,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tabs{margin-bottom:14px}.tabs button,button,.btn{border:1px solid var(--line);background:white;color:var(--n);border-radius:9px;padding:10px 13px;font-weight:650;cursor:pointer}.tabs .active,button.primary{background:var(--n);color:white}.teal{background:var(--t);color:white;border-color:var(--t)}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.metric{background:#f4f8fb;border-radius:11px;padding:13px}.metric small{display:block;color:var(--muted)}.metric strong{font-size:25px;color:var(--n)}.metric.accent{background:#dff6f6}.metric.accent strong{color:#087e89}h2{font-size:20px;color:var(--n);margin:0 0 5px}h3{font-size:15px;color:var(--n);margin:0 0 10px}.sub,.muted{color:var(--muted);font-size:12px}.field{margin:10px 0}label{display:block;font-size:13px;font-weight:650;margin-bottom:5px}input,select,textarea{width:100%;padding:10px;border:1px solid #cbd7e2;border-radius:9px;font:inherit;background:#fff;color:#17283b;color-scheme:light}input::placeholder,textarea::placeholder{color:#8795a3;opacity:1}select option{background:#fff;color:#17283b}input:focus,select:focus,textarea:focus{outline:2px solid #13a9b7;outline-offset:1px}button:disabled{opacity:.45;cursor:not-allowed}.session{border:1px solid var(--line);padding:12px;border-radius:10px;margin:10px 0;background:#fbfdff}.between{display:flex;justify-content:space-between;align-items:center;gap:8px}.note,.warning{padding:12px;border-radius:10px;background:#f2f7fa;font-size:13px;line-height:1.6}.warning{background:#fff4d8;color:#755000}.chart{height:145px;display:flex;align-items:end;gap:7px;border-bottom:1px solid var(--line);padding:8px 0}.barwrap{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:4px}.bar{width:min(30px,80%);background:linear-gradient(#19b8c2,#087e91);border-radius:5px 5px 0 0;min-height:2px}.barlabel,.barval{font-size:10px;color:var(--muted)}table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line)}th{color:var(--muted)}.hidden{display:none}footer{text-align:center;color:#8391a0;font-size:11px;padding:20px}@media(max-width:600px){.wrap{padding:11px}.grid3{grid-template-columns:1fr 1fr}.tabs button{font-size:12px;padding:9px}.card{padding:13px}}
 </style></head><body>
 <header><div class="brand"><div class="mark">⌁</div><div><h1>G-CASS</h1><small>GUNMA-CANOE ATHLETE SUPPORT SYSTEM</small></div></div></header>
-<div class="wrap"><div class="between"><nav class="tabs"><button class="active" data-p="home">ホーム</button><button data-p="entry">記録入力</button><button data-p="history">自分の記録</button><button data-p="analysis">自己分析</button><button data-p="coach">指導者ビュー</button><button data-p="settings">データ管理</button></nav><select id="athlete" style="max-width:145px"></select></div>
+<div class="wrap"><div class="between"><nav class="tabs"><button class="active" data-p="home">ホーム</button><button data-p="entry">記録入力</button><button data-p="history">自分の記録</button><button data-p="analysis">自己分析</button><button data-p="intensity">強度区分</button><button data-p="coach">指導者ビュー</button><button data-p="settings">データ管理</button></nav><select id="athlete" style="max-width:145px"></select></div>
 <section id="home" class="page"><div class="card"><h2>自分のトレーニング</h2><p class="sub">昨日の自分から、今日の自分へ。自分自身の変化を記録しましょう。</p><div class="grid3"><div class="metric"><small>今月のTRIMP</small><strong id="mt">0</strong><small>ポイント</small></div><div class="metric"><small>今月の練習時間</small><strong id="mm">0</strong><small>分</small></div><div class="metric accent"><small>今月の練習日数</small><strong id="md">0</strong><small>日</small></div></div></div>
 <div class="card"><h3>最新のコンディション</h3><div class="grid"><div class="metric"><small>起床時心拍数</small><strong id="lw">--</strong><small>bpm</small></div><div class="metric"><small>睡眠時安静時心拍数</small><strong id="ls">--</strong><small>bpm</small></div></div><p class="sub">他の選手とは比較せず、自分自身の過去の傾向を確認します。</p></div><div class="card"><h3>直近7日間の練習負荷</h3><div id="hc" class="chart"></div><button class="primary" onclick="go('entry')">今日の記録を入力する</button></div></section>
 <section id="entry" class="page hidden"><div class="card"><h2>毎日のコンディション</h2><p class="sub">練習の有無にかかわらず、できるだけ同じ条件で記録しましょう。</p><div class="field"><label>日付</label><input id="date" type="date"></div><div class="grid"><div class="field"><label>起床時心拍数（bpm）<span style="color:#c0392b"> ※必須</span></label><input id="wake" type="number" min="25" max="220" step="1" placeholder="例：55" required><small class="sub">起床後、安静にした状態で脈拍を30秒間数え、2倍した値を入力します。</small></div><div class="field"><label>睡眠時安静時心拍数（bpm・任意）</label><input id="sleep" type="number" min="25" max="220" step="1" placeholder="対応機器で確認できた場合に入力"><small class="sub">Polarなどの対応機器で確認できた値を入力します。機種により算出方法が異なるため、確認できない場合は空欄で構いません。</small></div><div class="field"><label>体重（kg）</label><input id="weight" type="number" step=".1" placeholder="任意"></div><div class="field"><label>コンディション</label><select id="condition"><option>良好</option><option selected>普通</option><option>不調</option></select></div></div><div class="field"><label>体調・疲労・痛みなどのメモ</label><textarea id="wellnote" rows="2"></textarea></div><button class="teal" onclick="saveWell()">コンディションを保存</button></div>
 <div class="card"><div class="between"><div><h2>トレーニング記録</h2><p class="sub">1日に複数回の練習を追加できます。</p></div><button onclick="addSession()">＋ 練習を追加</button></div><div id="sessions"></div><div class="note">TRIMP ＝ 練習時間（分）× 強度係数。ウエイトはW1〜W3、その他はR1F〜R5で計算します。</div><p><button class="primary" onclick="saveSessions()">練習記録を保存</button></p></div></section>
 <section id="history" class="page hidden"><div class="card"><h2>自分の記録</h2><p class="sub">自分の積み重ねを振り返ります。</p><label>表示する月</label><input id="month" type="month"><div id="hist"></div></div></section>
 <section id="analysis" class="page hidden"><div class="card"><h2>自分の変化を知る</h2><p class="sub">他の選手との順位付けは行いません。</p><div class="grid"><div class="metric"><small>起床時心拍数・直近7日間平均</small><strong id="aw">--</strong><small>bpm</small></div><div class="metric"><small>睡眠時安静時心拍数・直近7日間平均</small><strong id="as">--</strong><small>bpm</small></div></div><p class="sub">直近7日間に記録された値だけで平均します。未測定の日は平均に含めません。</p></div><div class="card"><h3>心拍数の推移（直近14日）</h3><div id="hrchart"></div><p class="sub">睡眠、体調、測定機器などの影響も受けます。疲労感や痛みなどと合わせて確認しましょう。</p></div><div class="card"><h3>練習負荷の推移（直近14日）</h3><div id="lc" class="chart"></div></div><div class="card"><h3>トレーニング量・強度分析</h3><div class="field"><label>集計期間</label><select id="analysisPeriod" onchange="renderTrainingAnalysis()"><option value="week">直近7日間</option><option value="month">今月</option></select></div><div class="grid3"><div class="metric"><small>TRIMP合計</small><strong id="periodTrimp">0</strong><small>ポイント</small></div><div class="metric"><small>練習時間</small><strong id="periodMinutes">0</strong><small>分</small></div><div class="metric"><small>練習日数</small><strong id="periodDays">0</strong><small>日</small></div></div><h3 style="margin-top:14px">強度別TRIMP</h3><div id="intensityBreakdown"></div><p class="sub">各強度のTRIMP合計と、期間内の総TRIMPに占める割合を表示します。</p></div><div class="card"><h3>週間負荷の参考指標</h3><div class="grid"><div class="metric"><small>Monotony（単調性）</small><strong id="monotony">--</strong></div><div class="metric"><small>Strain（負荷）</small><strong id="strain">--</strong><small>ポイント</small></div></div><p id="monotonyNote" class="sub">直近7日間の日別TRIMPから算出します。</p></div><div class="warning"><b>注意：</b>心拍数の上昇だけでオーバーワークを判定することはできません。変化が続く場合は、本人の体調や疲労感を確認し、必要に応じて休養や専門家への相談を検討してください。</div></section>
+
+<section id="intensity" class="page hidden">
+<div class="card">
+<h2>トレーニング強度区分</h2>
+<p class="sub">強度区分の目的・エネルギー供給系・心拍数／血中乳酸濃度の目安・TRIMP係数を確認できます。</p>
+<div class="note"><b>TRIMPの計算</b><br>TRIMP ＝ 記録する運動時間（分）× 強度係数<br>運動時間は、下の「時間の数え方」に従って入力してください。</div>
+</div>
+<div class="card">
+<h3>R区分｜乗艇・カヌーエルゴ・バイクエルゴ・ランニングなど</h3>
+<table>
+<tr><th>区分</th><th>エネルギー供給系</th><th>目的・内容</th><th>HR目安<br>(bpm)</th><th>La目安</th><th>係数</th></tr>
+<tr><td><b>R1F</b></td><td>無酸素性<br>ATP-CP</td><td>負荷トレーニング<br><small>抵抗を加えた状態で力を発揮するスプリントトレーニング</small></td><td>―</td><td>―</td><td><b>14</b></td></tr>
+<tr><td><b>R1</b></td><td>無酸素性<br>ATP-CP</td><td>最大スピード・最大パワー</td><td>―</td><td>―</td><td><b>12</b></td></tr>
+<tr><td><b>R2</b></td><td>無酸素性<br>ATP-CP＋La</td><td>無酸素性能力</td><td>180以上</td><td>12.0以上</td><td><b>10</b></td></tr>
+<tr><td><b>R3</b></td><td>有酸素性<br>O₂＋La</td><td>最大酸素摂取量</td><td>170〜185</td><td>6.0〜8.0</td><td><b>8</b></td></tr>
+<tr><td><b>R4</b></td><td>有酸素性<br>O₂</td><td>乳酸酸化能力</td><td>160〜170</td><td>2.5〜6.0</td><td><b>6</b></td></tr>
+<tr><td><b>R5</b></td><td>有酸素性<br>O₂</td><td>ベーストレーニング</td><td>140〜150</td><td>2.5未満</td><td><b>4</b></td></tr>
+</table>
+<p class="sub">HR・Laの数値は参照資料に記載された目安です。個人差や測定条件があるため、絶対的な判定基準ではありません。</p>
+</div>
+<div class="card">
+<h3>W区分｜ウエイトトレーニング</h3>
+<table>
+<tr><th>区分</th><th>エネルギー供給系</th><th>目的・内容</th><th>実施の目安</th><th>係数</th></tr>
+<tr><td><b>W1</b></td><td>無酸素性<br>ATP-CP＋La</td><td>最大筋力・最大パワー</td><td>高重量・低回数（3〜6回）</td><td><b>14</b></td></tr>
+<tr><td><b>W2</b></td><td>無酸素性<br>ATP-CP＋La</td><td>筋肥大</td><td>中重量・10回前後</td><td><b>12</b></td></tr>
+<tr><td><b>W3</b></td><td>無酸素性<br>ATP-CP＋La</td><td>筋持久力・サーキット</td><td>サーキットトレーニング・高回数反復</td><td><b>10</b></td></tr>
+</table>
+</div>
+<div class="card">
+<h3>運動時間の数え方</h3>
+<table>
+<tr><th>区分</th><th>時間の扱い</th><th>入力例</th></tr>
+<tr><td><b>R1・R2</b></td><td>レスト時間を含める</td><td>10秒運動＋5秒レストを10本＝150秒（2分30秒）</td></tr>
+<tr><td><b>R3・R4・R5</b></td><td>実働時間のみ。レストは含めない</td><td>5分運動を3本、各2分レスト＝15分</td></tr>
+<tr><td><b>W1・W2</b></td><td>実際にウエイトを動かした時間のみ。レストは含めない</td><td>1セット30秒を3セット＝90秒</td></tr>
+<tr><td><b>W3</b></td><td>レスト時間を含める</td><td>45秒ワーク＋15秒レスト＝60秒</td></tr>
+<tr><td><b>R1F</b></td><td>時間の数え方は個別に設定せず、指導者の指示に従う</td><td>抵抗を加えた練習内容に応じて入力</td></tr>
+</table>
+<p class="sub">※R1Fの時間の数え方は、今回の確認内容では明確に定義されていないため、独自のルールは設定していません。</p>
+</div>
+<div class="warning"><b>注意：</b>強度区分や心拍数・乳酸値はトレーニングを整理するための目安です。数値だけで選手の状態やトレーニング効果を断定せず、練習内容・本人の感覚・コンディションと合わせて活用してください。</div>
+</section>
+
 <section id="coach" class="page hidden">
 <div class="card"><h2>指導者ビュー</h2><p class="sub">選手ごとの記録を個別に確認します。ランキングや選手間比較は表示しません。</p>
 <div class="field"><label>確認する選手</label><select id="coachAthlete"></select></div>
