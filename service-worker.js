@@ -1,4 +1,4 @@
-const CACHE_NAME = 'g-cass-shell-v14-pain2';
+const CACHE_NAME = 'g-cass-shell-v15-multiline-memo';
 const APP_SHELL = [
   './',
   './index.html',
